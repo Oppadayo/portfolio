@@ -1,29 +1,54 @@
-import { about } from '../../data'
-import { AboutCard } from './AboutCard'
 import './styles.css'
 
-export function About(){
-  return (
-    <section className="about section" id='about'>
-      <div className="container">
-        <div className="about-grid">
-       {about.map(ab => <AboutCard key={ab.id} title={ab.title} icon={ab.icon} />)}
-        </div>
-        <div className="about-info">
-          <h3 className='sub-heading'>Sobre mim</h3>
-          <h1 className='heading'>Paula Correa.</h1>
-          <p className="text">
-            Sou desenvolvedora front-end e mobile, 
-            formada em análise e desenvolvimento de sistemas. 
-            Tenho experiência no desenvolvimento de aplicações web e aplicações mobile, 
-            desenvolvendo aplicações para as mais variadas áreas. Minhas principais habilidades estão relacionadas à criação de aplicações mobiles seguindo boas práticas de desenvolvimento.
-          </p>
+const timeline = [
+  {
+    label: 'HOJE',
+    title: 'Desenvolvedora front-end e mobile',
+    points: [
+      'Desenvolvo aplicações web e mobile para áreas variadas.',
+      'Uso o conhecimento em UX/UI para pensar a experiência junto com o código.',
+    ],
+  },
+  {
+    label: 'FORMAÇÃO',
+    title: 'Pós-graduação em desenvolvimento full stack',
+    points: ['Base para trabalhar dos dois lados da aplicação: interface e servidor.'],
+  },
+]
 
-          <div className="cta">
-            <a href="mailto:paula.correapcs@gmail.com" className="btn">Contato</a>
-            <a href="../../assets/files/PaulaCorrea-CV.pdf" download className="btn secondary-btn">Download CV</a>
-          </div>
+export function About() {
+  return (
+    <section className="section" id="sobre">
+      <div className="container">
+        <h2 className="about-title reveal">Sobre mim</h2>
+
+        <div className="about-text reveal">
+          <p>
+            Sou <span className="accent">desenvolvedora front-end e mobile</span>, com pós-graduação em
+            desenvolvimento full stack.
+          </p>
+          <p>
+            Crio aplicações <span className="accent">web</span> e <span className="accent">mobile</span> com
+            boas práticas de desenvolvimento, e trago para os projetos meu conhecimento em{' '}
+            <span className="accent">UX/UI</span> e <span className="accent">IA</span>.
+          </p>
         </div>
+
+        <ol className="timeline">
+          {timeline.map(item => (
+            <li className="timeline-item reveal" key={item.label}>
+              <span className="timeline-label">{item.label}</span>
+              <div className="timeline-content">
+                <h3>{item.title}</h3>
+                <ul>
+                  {item.points.map(point => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   )

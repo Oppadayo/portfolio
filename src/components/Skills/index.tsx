@@ -1,24 +1,34 @@
-import { skills } from '../../data'
-import { SkillCard } from './SkillCard'
+import { areas } from '../../data'
 import './styles.css'
 
-export function Skills(){
+export function Skills() {
   return (
-    <section className="skills section" >
+    <section className="section" id="atuacao">
       <div className="container">
-        <div className="skills-box">
-          <div className="box-heading">
-            <h3 className="sub-heading">Minhas Habilidades</h3>
-            <h1 className="heading">O que sei fazer.</h1>
-            <div className="box-desc">
-              <p className="text">Precisa de um site? Um app? Um desenvolvedor Front-end? Tenho connhecimento na stack React e muito mais!</p>
-              <a href="" className="btn">Contato</a>
-            </div>
-          </div>
-          <div className="skills-wrap">
-            {skills.map(skill => <SkillCard key={skill.id} title={skill.title} />)}             
-          </div>
+        <div className="section-title reveal">
+          <h2>O que eu faço</h2>
+          <p>Áreas em que trabalho e estudo.</p>
         </div>
+
+        <dl className="areas">
+          {areas.map(area => (
+            <div className="area reveal" key={area.id}>
+              <dt>{area.title}</dt>
+              <dd>
+                <p>{area.description}</p>
+                {area.items.length > 0 && (
+                  <ul className="area-items" aria-label={`Ferramentas de ${area.title}`}>
+                    {area.items.map(item => (
+                      <li key={item} className="pill">
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   )

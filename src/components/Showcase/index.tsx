@@ -1,53 +1,69 @@
-import ScrollReveal from 'scrollreveal'
-import CV from  '../../assets/files/PaulaCorrea-CV.pdf'
+import { GithubLogo, TwitterLogo, YoutubeLogo } from 'phosphor-react'
+import { profile, socials } from '../../data'
 
 import './styles.css'
 
-export function ShowCase(){
+const socialIcons: Record<string, JSX.Element> = {
+  github: <GithubLogo size={16} weight="bold" aria-hidden="true" />,
+  twitter: <TwitterLogo size={16} weight="bold" aria-hidden="true" />,
+  youtube: <YoutubeLogo size={16} weight="bold" aria-hidden="true" />,
+}
 
-let scrollReveal = ScrollReveal({
-  duration: 2500,
-  distance: '60px',
-}) 
-
-scrollReveal.reveal('showcase-area', {delay: 600})
-
+export function ShowCase() {
   return (
-   
-      <section className="showcase-area" id='home'>
-        <div className='container'>
-          <h3 className='sub-heading'>Desenvolvedora Front-end e mobile</h3>
-          <h1 className='heading'>Paula Correa</h1>
-          <ul className="social-media">
-            <li>
-              <a href="https://github.com/Oppadayo" className='social-link'>
-                <i className="uil uil-github-alt"></i>
-              </a>
-            </li>
-
-            <li>
-              <a href="https://twitter.com/PaulaCorreaSil1" className='social-link'>
-              <i className="uil uil-twitter-alt"></i>
-              </a>
-            </li>
-            <li>
-              <a href="#" className='social-link'>
-              <i className="uil uil-globe"></i>
-              </a>
-            </li>
-            <li>
-              <a href="https://www.youtube.com/channel/UC8wNat6aGfyfr6FM_iUxPTw" className='social-link'>
-                <i className="uil uil-youtube"></i>
-              </a>
-            </li>
-          </ul>
-          
-          <div className="cta">
-            <a href="mailto:paula.correapcs@gmail.com" className="btn">Contato</a>
-            <a href={CV} download className="btn secondary-btn">Download CV</a>
+    <section className="hero" id="home">
+      <div className="hero-inner">
+        <div className="hero-id">
+          <div className="hero-photo">
+            <img
+              src={profile.photo}
+              alt={`${profile.firstName} ${profile.lastName}, sorrindo, de óculos e camiseta azul`}
+              width={872}
+              height={999}
+              // React 18 ainda não tipa fetchPriority; o atributo vai direto para o DOM
+              {...{ fetchpriority: 'high' }}
+            />
           </div>
+          <p className="hero-hello">Oi! Eu sou a</p>
+          <h1 className="hero-name">
+            {profile.firstName} {profile.lastName} :)
+          </h1>
+          <p className="hero-role">{profile.role}</p>
         </div>
-      </section>
-    
+
+        <div className="hero-text">
+          <p>
+            Desenvolvo aplicações <strong className="accent">web</strong> e{' '}
+            <strong className="accent">mobile</strong>. Tenho pós-graduação em{' '}
+            <strong className="accent">desenvolvimento full stack</strong> e conhecimento em{' '}
+            <strong className="accent">UX/UI</strong> e <strong className="accent">IA</strong>.
+          </p>
+
+          <p>No dia a dia, trabalho principalmente com React e TypeScript.</p>
+
+          <div className="hero-cta">
+            <a href="#contato" className="btn">
+              Falar comigo
+            </a>
+            <a href="#projetos" className="btn ghost">
+              Ver projetos
+            </a>
+          </div>
+
+          <p className="hero-socials">
+            Também estou no{' '}
+            {socials.map((social, index) => (
+              <span key={social.id}>
+                <a href={social.href} target="_blank" rel="noreferrer" className="link social-inline">
+                  {socialIcons[social.id]}
+                  {social.label}
+                </a>
+                {index < socials.length - 2 ? ', ' : index === socials.length - 2 ? ' e ' : '.'}
+              </span>
+            ))}
+          </p>
+        </div>
+      </div>
+    </section>
   )
 }

@@ -1,24 +1,38 @@
-.skills{
-  overflow: hidden;
+/* Linhas em vez de cards: as áreas são uma lista para ler em sequência,
+   e isso diferencia esta seção da grade de projetos logo abaixo. */
+.areas {
+  border-top: 1px solid var(--border);
 }
 
-.skills-box{
-  background-color: var(--bg-color-2);
-  padding: 5rem 6rem;
-  border-radius: 20px;
-  width: 100%;
-}
-
-.box-desc{
+.area {
   display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  row-gap: 2rem;
+  grid-template-columns: 9rem 1fr;
+  gap: 1.5rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--border);
 }
 
-.skills-wrap{
-  display: grid;
-  grid-template-columns: repeat(4, 150px);  
-  margin-top: 2rem;
-  justify-content: space-between;
+.area dt {
+  font-weight: 600;
+  line-height: 1.8;
+}
+
+.area dd p {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+.area-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+}
+
+@media (max-width: 560px) {
+  .area {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
 }

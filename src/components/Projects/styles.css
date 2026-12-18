@@ -1,30 +1,118 @@
-
-.project-title{
-  padding-bottom: 1rem;
+.section-title .pill {
+  vertical-align: middle;
+  margin-left: 0.5rem;
 }
 
-.project-gallery{
+.projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 2rem;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  list-style: none;
 }
 
-.project-card{
+.project-card {
   position: relative;
-  border-radius: 15px;
-  overflow: hidden;
-  background-color: var(--bg-color-2);
-  height: 265px;
- 
-  padding: 2rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1.4rem;
+  min-height: 11rem;
 }
 
-.project-card h3{
-  font-size: .9rem;
-  color: var(--heading-color);
+/* O card inteiro é clicável pelo link do título; a borda acende no hover
+   para mostrar isso sem precisar de sombra em todos os cards. */
+.project-card:hover {
+  border-color: var(--accent);
 }
-.project-card .btn.secondary-btn{
+
+.project-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.project-meta h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.project-title::after {
+  content: '';
   position: absolute;
-  bottom: 2rem;
+  inset: 0;
+  border-radius: inherit;
+}
 
+.project-card:hover .project-title {
+  color: var(--accent);
+}
+
+.project-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.project-desc {
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.8;
+  margin-top: 0.4rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.project-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+.project-links {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 0.4rem;
+  margin-left: auto;
+}
+
+.project-skeleton {
+  height: 11rem;
+  background: linear-gradient(90deg, var(--surface), var(--border), var(--surface));
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-skeleton {
+    animation: none;
+  }
+}
+
+.projects-empty {
+  text-align: center;
+  color: var(--muted);
+}
+
+.projects-more {
+  margin-top: 1.5rem;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 600px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
 }

@@ -1,102 +1,55 @@
-import { useState } from 'react'
-import { Link, animateScroll as scroll } from "react-scroll";
-
+import { useEffect, useState } from 'react'
+import { Moon, Sun } from 'phosphor-react'
 
 import './styles.css'
 
-interface HeaderProps{
+interface HeaderProps {
   onClick: () => void
   theme: string
 }
 
-export function Header({onClick, theme}: HeaderProps) {
+const links = [
+  { href: '#atuacao', label: 'atuação' },
+  { href: '#projetos', label: 'projetos' },
+  { href: '#sobre', label: 'sobre' },
+  { href: '#contato', label: 'contato' },
+]
 
-  const [sticky, setSticky] = useState(false)
+export function Header({ onClick, theme }: HeaderProps) {
+  const [scrolled, setScrolled] = useState(false)
 
-  function stickyNavbar(){
-    window.scrollY > 0 ? setSticky(true) : setSticky(false)
-  }
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
-  window.addEventListener('scroll', stickyNavbar)
-  
   return (
-    <header className={sticky ? 'scrolled' : ''}>
-     <nav className='container'>
-      <a className='logo' href="">Portf<span>olio.</span></a>
-      <div className='links'>
-        <ul>
-          <li>
-            <Link 
-              to="home" 
-              spy={true}
-              smooth={true}
-              offset={-70}
-              duration={500} 
-              className="nav-link" 
-            >Home</Link>
-          </li>
-          <li>
-          <Link 
-              to="about" 
-              spy={true}
-              smooth={true}
-              offset={-70}
-              duration={500} 
-              className="nav-link" 
-            >Sobre</Link>
-            
-          </li>
-          <li>
-          <Link 
-              to="skills"
-              activeClass='active'
-              spy={true}
-              smooth={true}
-              offset={-70}
-              duration={500} 
-              className="nav-link" 
-            >Habilidades</Link>
-            
-          </li>
-          <li>
-          <Link 
-              to="projects" 
-              spy={true}
-              smooth={true}
-              offset={-70}
-              duration={500} 
-              className="nav-link" 
-            >Projetos</Link>
-           
-          </li>
-          <li>
-          <Link 
-              to="posts" 
-              spy={true}
-              smooth={true}
-              offset={-70}
-              duration={500} 
-              className="nav-link" 
-            >Posts</Link>
-           
-          </li>
-          <li>
-          <Link 
-              to="contact" 
-              spy={true}
-              smooth={true}
-              offset={-70}
-              duration={500} 
-              className="nav-link" 
-            >Contato</Link>
-            
-          </li>
+    <header className={scrolled ? 'header scrolled' : 'header'}>
+      <nav className="header-inner" aria-label="Principal">
+        <a className="logo" href="#home" aria-label="Paula Correa, voltar ao início">
+          <span className="logo-small">paula</span>
+          <span className="logo-big">correa</span>
+        </a>
 
+        <ul className="nav-links">
+          {links.map(link => (
+            <li key={link.href}>
+              <a href={link.href}>{link.label}</a>
+            </li>
+          ))}
         </ul>
-        <i className={`uil ${theme ==='dark' ? 'uil-sun' : 'uil-moon'} toggle-btn`} onClick={onClick}></i>
-      </div>
-     </nav>
-      
+
+        <button
+          type="button"
+          className="icon-btn"
+          onClick={onClick}
+          aria-label={theme === 'dark' ? 'Usar tema claro' : 'Usar tema escuro'}
+        >
+          {theme === 'dark' ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
+        </button>
+      </nav>
     </header>
   )
 }

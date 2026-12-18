@@ -1,22 +1,35 @@
-import { createContext, useState, useContext } from "react";
+import { createContext, useState, useContext, useEffect, ReactNode } from 'react'
+
+type Theme = 'light' | 'dark'
 
 interface Props {
-  theme: string
-  setTheme: (theme: string) => void
+  theme: Theme
+  setTheme: (theme: Theme) => void
   toggleTheme: () => void
 }
 
 export const ToggleThemeContext = createContext<Props>({} as Props)
 
-export function ToggleThemeProvider({children}: any){
-  const [theme, setTheme] = useState('dark')
+function initialTheme(): Theme {
+  const saved = localStorage.getItem('theme')
+  if (saved === 'light' || saved === 'dark') return saved
+  return 'light'
+}
 
-  function toggleTheme(){
+export function ToggleThemeProvider({ children }: { children: ReactNode }) {
+  const [theme, setTheme] = useState<Theme>(initialTheme)
+
+  useEffect(() => {
+    localStorage.setItem('theme', theme)
+    document.body.style.backgroundColor = theme === 'dark' ? '#0f141a' : '#ffffff'
+  }, [theme])
+
+  function toggleTheme() {
     setTheme(theme === 'dark' ? 'light' : 'dark')
-  } 
+  }
 
   return (
-    <ToggleThemeContext.Provider value={{theme, setTheme, toggleTheme}}>
+    <ToggleThemeContext.Provider value={{ theme, setTheme, toggleTheme }}>
       {children}
     </ToggleThemeContext.Provider>
   )

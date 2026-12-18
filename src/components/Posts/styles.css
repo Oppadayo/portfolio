@@ -1,23 +1,31 @@
-.posts-grid{
+.posts-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  column-gap: 2rem;
-  row-gap: 2.4rem;
-  margin: 2rem 0;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
 }
 
-.post-card{
-  background-color: var(--bg-color-2);
-  border-radius: 15px;
-  padding: 2.5rem;
+.post-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.4rem;
 }
 
-.post-card h3{
-  color: var(--heading-color);
+.post-card h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.6;
+  text-transform: capitalize;
 }
 
-.post-card .text{
-  margin: .7rem 0;
-  font-size: .7rem;
+.post-date {
+  color: var(--muted);
+  font-size: 0.75rem;
 }
 
+@media (max-width: 600px) {
+  .posts-grid {
+    grid-template-columns: 1fr;
+  }
+}

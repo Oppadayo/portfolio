@@ -1,20 +1,57 @@
-export const skills = [
-  {id: 1, title: 'HTML'},
-  {id: 2, title: 'CSS'},
-  {id: 3, title: 'Javascript'},
-  {id: 4, title: 'Typescript'},
-  {id: 5, title: 'Git'},
-  {id: 6, title: 'Github'},
-  {id: 7, title: 'React'},
-  {id: 8, title: 'Node'},
-  {id: 9, title: 'Python'},
-  {id: 10, title: 'Design'},
+import photo from '../assets/images/paula.jpg'
+
+export const profile = {
+  firstName: 'Paula',
+  lastName: 'Correa',
+  role: 'desenvolvedora front-end e mobile',
+  github: 'Oppadayo',
+  email: 'paula.correapcs@gmail.com',
+  whatsapp: 'https://wa.me/61999321368',
+  photo,
+}
+
+export const socials = [
+  { id: 'github', label: 'GitHub', href: 'https://github.com/Oppadayo' },
+  { id: 'twitter', label: 'Twitter', href: 'https://twitter.com/PaulaCorreaSil1' },
+  { id: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/channel/UC8wNat6aGfyfr6FM_iUxPTw' },
 ]
 
-export const about = [
-  {id: 1, title: 'Web', icon: 'window'},
-  {id: 2, title: 'Mobile', icon: 'mobile-android'},
-  {id: 3, title: 'Design', icon: 'palette'},
-  {id: 4, title: 'Javascript', icon: 'java-script'},
-  
+// Áreas de atuação e as ferramentas de cada uma
+export const areas = [
+  {
+    id: 'front',
+    title: 'Front-end',
+    description: 'Interfaces web com React e TypeScript.',
+    items: ['React', 'TypeScript', 'JavaScript', 'HTML', 'CSS'],
+  },
+  {
+    id: 'mobile',
+    title: 'Mobile',
+    description: 'Aplicativos mobile com React Native e Expo.',
+    items: ['React Native', 'Expo'],
+  },
+  {
+    id: 'ux',
+    title: 'UX/UI',
+    description: 'Conhecimento em UX/UI para pensar a experiência e o layout antes do código.',
+    items: ['Figma', 'Canva', 'Storybook'],
+  },
+  {
+    id: 'full-stack',
+    title: 'Full stack',
+    description: 'Pós-graduação em desenvolvimento full stack.',
+    items: ['Node', 'Python'],
+  },
+  {
+    id: 'ia',
+    title: 'IA',
+    description: 'Uso IA para prototipar e melhorar meus projetos.',
+    items: ['Claude', 'ChatGPT'],
+  },
+  {
+    id: 'tools',
+    title: 'Ferramentas',
+    description: 'Versionamento e colaboração.',
+    items: ['Git', 'GitHub'],
+  },
 ]

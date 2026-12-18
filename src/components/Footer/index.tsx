@@ -1,33 +1,21 @@
-import './styles.css';
+import { socials } from '../../data'
+import './styles.css'
 
-export function Footer(){
-  return(
-    <footer>
+export function Footer() {
+  return (
+    <footer className="footer">
       <div className="container">
-        <a className='logo' href="">Portf<span>olio.</span></a>
-        <p className="text">&copy; Copyright 2022. All rights reserved</p>
-        <ul className="social-media">
-          <li>
-            <a href="https://github.com/Oppadayo" className='social-link'>
-              <i className="uil uil-github-alt"></i>
-            </a>
-          </li>
-          <li>
-          <a href="https://twitter.com/PaulaCorreaSil1" className='social-link'>
-              <i className="uil uil-twitter-alt"></i>
+        <ul className="footer-links">
+          {socials.map(social => (
+            <li key={social.id}>
+              <a href={social.href} target="_blank" rel="noreferrer" className="link">
+                {social.label}
               </a>
-          </li>
-          <li>
-          <a href="#" className='social-link'>
-              <i className="uil uil-globe"></i>
-              </a>
-          </li>
-          <li>
-          <a href="https://www.youtube.com/channel/UC8wNat6aGfyfr6FM_iUxPTw" className='social-link'>
-                <i className="uil uil-youtube"></i>
-              </a>
-          </li>
+            </li>
+          ))}
         </ul>
+        <p>Feito por Paula Correa com React e Vite.</p>
+        <p>© {new Date().getFullYear()} Todos os direitos reservados.</p>
       </div>
     </footer>
   )

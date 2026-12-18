@@ -1,9 +1,21 @@
-footer{
-  padding: 4rem 0;
+.footer {
+  padding: 2rem 0 3rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.9;
 }
-footer .container{
+
+.footer-links {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.footer-links a {
+  display: inline-flex;
   align-items: center;
-  flex-wrap: wrap;
+  min-height: 44px;
+  padding: 0 0.5rem;
 }

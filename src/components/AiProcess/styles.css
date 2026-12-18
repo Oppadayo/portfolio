@@ -1,0 +1,214 @@
+/* A página é o fundo: palco transparente, sem placa atrás da janela.
+   Tudo fica escopado em .aip para não vazar para o resto do site. */
+/* A seção termina na base do palco: janela e celular somem atrás de uma
+   linha de horizonte, em vez de parecerem cortados no meio da página */
+.section.ai-process {
+  padding-bottom: 0;
+}
+
+.ai-figure {
+  margin: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.aip .ss-stage {
+  /* Corta só a base (onde janela e celular sangram); nas laterais e no topo
+     as sombras se dissolvem na página em vez de virar uma borda reta */
+  overflow: visible;
+  clip-path: inset(-60px -60px 0 -60px);
+  background: transparent;
+}
+
+/* Janela fixada no canto superior esquerdo, saindo pela base do palco */
+.aip .aip-win {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  width: 520px;
+  height: 470px;
+  box-shadow: var(--ss-shadow-hero);
+}
+
+.aip .aip-body {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  height: 100%;
+  /* Direita: margem que o celular cobre. Base: o compositor termina um
+     gutter acima da borda do palco, e a janela sai por baixo dele. */
+  padding: 16px 168px 98px 20px;
+  background: var(--ss-surface);
+}
+
+.aip .aip-thread {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 14px;
+  min-height: 0;
+  padding-bottom: 18px;
+  overflow: hidden;
+}
+
+.aip .aip-past {
+  display: grid;
+  gap: 8px;
+}
+
+.aip .aip-past-q {
+  justify-self: end;
+}
+
+.aip .aip-q {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.aip .aip-q .ss-text {
+  max-width: 82%;
+  white-space: normal;
+  text-wrap: pretty;
+  padding: 8px 14px;
+  border-radius: 16px;
+  background: var(--ss-ink-1);
+  color: var(--ss-text-strong);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.aip .aip-thinking {
+  color: var(--ss-text);
+  font-size: 13px;
+}
+
+.aip .aip-stream {
+  color: var(--ss-text-strong);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+/* O celular cobre a margem direita da janela, sai pela base */
+.aip .aip-phone {
+  position: absolute;
+  top: 64px;
+  right: 24px;
+  box-shadow: var(--ss-shadow-satellite), 0 30px 50px -20px rgba(44, 59, 77, 0.35);
+}
+
+/* App dentro do celular, em pontos reais de iOS */
+.aip .aip-app {
+  padding: 8px 20px 0;
+  color: #111;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+}
+
+.aip .aip-title {
+  height: 41px;
+  margin-bottom: 14px;
+}
+
+.aip .aip-title .aip-real {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 41px;
+}
+
+.aip .aip-list {
+  border-radius: 14px;
+  background: #f2f2f7;
+  padding: 0 16px;
+}
+
+.aip .aip-task {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  align-items: center;
+  gap: 12px;
+  height: 52px;
+}
+
+.aip .aip-task + .aip-task {
+  box-shadow: inset 0 1px 0 rgba(60, 60, 67, 0.18);
+}
+
+.aip .aip-section {
+  height: 22px;
+  margin: 26px 0 8px;
+}
+
+.aip .aip-section .aip-real {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.aip .aip-task-name {
+  font-size: 17px;
+  line-height: 22px;
+  transition: color 0.2s ease;
+}
+
+.aip .aip-task-name[data-done] {
+  color: #8e8e93;
+}
+
+/* Modo escuro do iOS: tela preta, grupos em #1c1c1e, texto branco */
+.aip .ss-stage[data-theme='dark'] .aip-app {
+  color: #fff;
+}
+
+.aip .ss-stage[data-theme='dark'] .aip-list {
+  background: #1c1c1e;
+}
+
+.aip .ss-stage[data-theme='dark'] .aip-task + .aip-task {
+  box-shadow: inset 0 1px 0 rgba(84, 84, 88, 0.6);
+}
+
+/* Wireframe e tela real ocupam a mesma célula: a barra some enquanto as
+   palavras aparecem no lugar, de cima para baixo */
+.aip .aip-slot {
+  display: grid;
+  align-items: center;
+}
+
+.aip .aip-slot > * {
+  grid-area: 1 / 1;
+}
+
+.aip .aip-sk {
+  transition: opacity 0.3s ease calc(var(--i) * 90ms);
+}
+
+.aip .aip-real {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.aip .aip-app[data-ready] .aip-sk {
+  opacity: 0;
+}
+
+.aip .aip-app[data-ready] .aip-real {
+  opacity: 1;
+  transition: opacity 0.4s ease calc(var(--i) * 90ms + 80ms);
+}
+
+/* Celular estreito: a janela ocupa a largura com gutters, o celular
+   sobrepõe a base dela (só a margem inferior) e sai pela base do palco */
+.aip .ss-stage[data-layout='compact'] .aip-win {
+  top: 16px;
+  left: 16px;
+  width: 326px;
+  height: 300px;
+}
+
+.aip .ss-stage[data-layout='compact'] .aip-body {
+  padding: 14px 16px 56px;
+}
+
+.aip .ss-stage[data-layout='compact'] .aip-phone {
+  top: 276px;
+  right: auto;
+  left: 34px;
+}
