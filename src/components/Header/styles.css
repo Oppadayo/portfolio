@@ -62,7 +62,18 @@
   .nav-links {
     display: none;
   }
-  .header .icon-btn {
+  .header .lang-btn {
     margin-left: auto;
   }
+}
+
+/* Idioma e tema ficam juntos à direita, mais próximos entre si que dos links */
+.lang-btn {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.lang-btn + .icon-btn {
+  margin-left: -0.9rem;
 }

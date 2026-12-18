@@ -1,23 +1,28 @@
 import { areas } from '../../data'
+import { useLanguage } from '../../contexts/Language'
 import './styles.css'
 
 export function Skills() {
+  const { t } = useLanguage()
+
   return (
     <section className="section" id="atuacao">
       <div className="container">
         <div className="section-title reveal">
-          <h2>O que eu faço</h2>
-          <p>Áreas em que trabalho e estudo.</p>
+          <h2>{t.skills.title}</h2>
+          <p>{t.skills.subtitle}</p>
         </div>
 
         <dl className="areas">
-          {areas.map(area => (
+          {areas.map(area => {
+            const text = t.skills.areas[area.id]
+            return (
             <div className="area reveal" key={area.id}>
-              <dt>{area.title}</dt>
+              <dt>{text.title}</dt>
               <dd>
-                <p>{area.description}</p>
+                <p>{text.description}</p>
                 {area.items.length > 0 && (
-                  <ul className="area-items" aria-label={`Ferramentas de ${area.title}`}>
+                  <ul className="area-items" aria-label={t.skills.toolsOf(text.title)}>
                     {area.items.map(item => (
                       <li key={item} className="pill">
                         {item}
@@ -27,7 +32,8 @@ export function Skills() {
                 )}
               </dd>
             </div>
-          ))}
+            )
+          })}
         </dl>
       </div>
     </section>

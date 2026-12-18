@@ -1,5 +1,6 @@
 import { Bar, Check, Collapse, Field, Phone, Stage, Stream, Text, Window, type Act } from '../../stageshow-kit'
 import { SwitchTheme } from '../../contexts/ToggleTheme'
+import { useLanguage } from '../../contexts/Language'
 import './styles.css'
 
 // Como a Paula prototipa com IA, contado como uma cena só (device pair).
@@ -12,13 +13,8 @@ import './styles.css'
 //   exata da tela final: só os dados chegam, nada se move ao resolver.
 // - A janela guarda uma margem à direita para o celular cobrir só vazio.
 //
-// Textos reais: o pedido, a resposta, "Hoje" e as três tarefas.
+// Textos reais: o pedido, a resposta, "Hoje" e as três tarefas (i18n/strings.ts).
 
-const Q = 'Prototipe uma tela de tarefas do dia em React Native.'
-const A =
-  'Pronto: um título com o dia, a lista de tarefas e um toque para concluir cada uma. Veja no celular ao lado.'
-const WORDS = A.split(' ').length
-const TASKS = ['Revisar o protótipo', 'Ajustar as cores', 'Publicar com Expo']
 // Cada barra do wireframe tem mais ou menos a largura das palavras que representa
 const TASK_W = [150, 118, 132]
 
@@ -32,12 +28,11 @@ type S = {
 }
 
 const initial: S = { draft: '', sent: false, phase: 'idle', words: 0, ready: false, done: false }
-const poster: S = { draft: '', sent: true, phase: 'answer', words: WORDS, ready: true, done: true }
-
-async function script(a: Act<S>) {
+// O roteiro depende do idioma: o pedido digitado e o número de palavras da resposta
+const makeScript = (question: string, words: number) => async (a: Act<S>) => {
   await a.wait(700)
   a.mark('type')
-  await a.type('draft', Q, { interval: 36 })
+  await a.type('draft', question, { interval: 36 })
   await a.wait(400)
   a.mark('send')
   a.put({ sent: true, draft: '' })
@@ -46,7 +41,7 @@ async function script(a: Act<S>) {
   await a.wait(1000)
   a.mark('stream')
   a.put({ phase: 'answer' })
-  for (let i = 1; i <= WORDS; i++) {
+  for (let i = 1; i <= words; i++) {
     a.put({ words: i })
     await a.wait(45)
   }
@@ -63,25 +58,31 @@ async function script(a: Act<S>) {
 
 export function AiProcess() {
   const { theme } = SwitchTheme()
+  const { lang, t } = useLanguage()
+  const { ai } = t
+  const words = ai.answer.split(' ').length
+  const poster: S = { draft: '', sent: true, phase: 'answer', words, ready: true, done: true }
 
   return (
     <section className="section ai-process" aria-labelledby="processo-titulo">
       <div className="container">
         <div className="section-title reveal">
-          <h2 id="processo-titulo">Como eu prototipo com IA</h2>
-          <p>Do pedido no chat à primeira versão da tela no celular.</p>
+          <h2 id="processo-titulo">{ai.title}</h2>
+          <p>{ai.subtitle}</p>
         </div>
 
         {/* A cena é ilustrativa: leitores de tela recebem a descrição abaixo */}
         <figure className="ai-figure">
           <div aria-hidden="true">
+            {/* key: trocar o idioma remonta a cena com o roteiro novo */}
             <Stage<S>
+              key={lang}
               width={720}
               height={420}
               compact={{ below: 600, width: 358, height: 560 }}
               initial={initial}
               poster={poster}
-              script={script}
+              script={makeScript(ai.question, words)}
               play="once"
               theme={theme}
               accent={theme === 'dark' ? '#fb923c' : '#c2410c'}
@@ -90,7 +91,7 @@ export function AiProcess() {
             >
               {(s) => (
                 <>
-                  <Window title="Assistente" className="aip-win">
+                  <Window title={ai.window} className="aip-win">
                     <div className="aip-body">
                       <div className="aip-thread">
                         {/* Turnos anteriores em barras: o histórico enche o topo do
@@ -112,17 +113,17 @@ export function AiProcess() {
                         </div>
                         <Collapse open={s.sent} reveal="drop" from="below">
                           <div className="aip-q">
-                            <Text>{Q}</Text>
+                            <Text>{ai.question}</Text>
                           </div>
                         </Collapse>
                         <Collapse open={s.phase === 'thinking'}>
-                          <Text className="aip-thinking">Pensando</Text>
+                          <Text className="aip-thinking">{ai.thinking}</Text>
                         </Collapse>
                         <Collapse open={s.phase === 'answer'}>
-                          <Stream className="aip-stream" text={A} count={s.words} />
+                          <Stream className="aip-stream" text={ai.answer} count={s.words} />
                         </Collapse>
                       </div>
-                      <Field className="aip-composer" value={s.draft} placeholder="Peça um protótipo" focused={!s.sent} />
+                      <Field className="aip-composer" value={s.draft} placeholder={ai.placeholder} focused={!s.sent} />
                     </div>
                   </Window>
 
@@ -131,10 +132,10 @@ export function AiProcess() {
                     <div className="aip-app" data-ready={s.ready || undefined}>
                       <div className="aip-slot aip-title" style={{ ['--i' as string]: 0 }}>
                         <Bar w={96} h={26} r={8} tone={2} className="aip-sk" />
-                        <span className="aip-real">Hoje</span>
+                        <span className="aip-real">{ai.today}</span>
                       </div>
                       <div className="aip-list">
-                        {TASKS.map((task, i) => (
+                        {ai.tasks.map((task, i) => (
                           <div
                             key={task}
                             className="aip-task"
@@ -157,7 +158,7 @@ export function AiProcess() {
                       {/* O dia seguinte é enchimento na borda do corte: só o título vira palavra */}
                       <div className="aip-slot aip-section" style={{ ['--i' as string]: 4 }}>
                         <Bar w={84} h={14} r={7} tone={2} className="aip-sk" />
-                        <span className="aip-real">Amanhã</span>
+                        <span className="aip-real">{ai.tomorrow}</span>
                       </div>
                       <div className="aip-list aip-list--later">
                         {[128, 96, 140].map((w, i) => (
@@ -173,11 +174,7 @@ export function AiProcess() {
               )}
             </Stage>
           </div>
-          <figcaption className="sr-only">
-            Animação: no chat, Paula pede um protótipo de tela de tarefas em React Native. A IA responde e, no
-            celular ao lado, o rascunho vira uma tela com o título Hoje e três tarefas; a primeira é marcada como
-            concluída.
-          </figcaption>
+          <figcaption className="sr-only">{ai.caption}</figcaption>
         </figure>
       </div>
     </section>

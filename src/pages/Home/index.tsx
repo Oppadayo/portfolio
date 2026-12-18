@@ -7,6 +7,7 @@ import { Projects } from '../../components/Projects'
 import { ShowCase } from '../../components/Showcase'
 import { Skills } from '../../components/Skills'
 import { SwitchTheme } from '../../contexts/ToggleTheme'
+import { useLanguage } from '../../contexts/Language'
 import { useReveal } from '../../hooks/useReveal'
 
 import './styles.css'
@@ -15,13 +16,14 @@ import './styles.css'
 // em portfolio-post-notion.herokuapp.com não responde mais.
 export function Home() {
   const { theme, toggleTheme } = SwitchTheme()
+  const { t } = useLanguage()
 
   useReveal()
 
   return (
     <div className="box" id={theme}>
       <a href="#conteudo" className="skip-link">
-        Pular para o conteúdo
+        {t.skipLink}
       </a>
       <Header onClick={toggleTheme} theme={theme} />
       <main id="conteudo">

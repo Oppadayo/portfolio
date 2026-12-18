@@ -6,7 +6,6 @@ import estimateImg from '../assets/images/projects/estimatelab.jpg'
 export const profile = {
   firstName: 'Paula',
   lastName: 'Correa',
-  role: 'desenvolvedora front-end e mobile',
   github: 'Oppadayo',
   email: 'paula.correapcs@gmail.com',
   whatsapp: 'https://wa.me/61999321368',
@@ -19,74 +18,55 @@ export const socials = [
   { id: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/channel/UC8wNat6aGfyfr6FM_iUxPTw' },
 ]
 
-// Áreas de atuação e as ferramentas de cada uma
+// Áreas de atuação e as ferramentas de cada uma.
+// Títulos e descrições ficam em i18n/strings.ts, nos dois idiomas.
 export const areas = [
   {
-    id: 'front',
-    title: 'Front-end',
-    description: 'Interfaces web com React e TypeScript.',
+    id: 'front' as const,
     items: ['React', 'TypeScript', 'JavaScript', 'HTML', 'CSS'],
   },
   {
-    id: 'mobile',
-    title: 'Mobile',
-    description: 'Aplicativos mobile com React Native e Expo.',
+    id: 'mobile' as const,
     items: ['React Native', 'Expo'],
   },
   {
-    id: 'ux',
-    title: 'UX/UI',
-    description: 'Conhecimento em UX/UI para pensar a experiência e o layout antes do código.',
+    id: 'ux' as const,
     items: ['Figma', 'Canva', 'Storybook'],
   },
   {
-    id: 'full-stack',
-    title: 'Full stack',
-    description: 'Pós-graduação em desenvolvimento full stack.',
+    id: 'full-stack' as const,
     items: ['Node', 'Python'],
   },
   {
-    id: 'ia',
-    title: 'IA',
-    description: 'Uso IA para prototipar e melhorar meus projetos.',
+    id: 'ia' as const,
     items: ['Claude', 'ChatGPT'],
   },
   {
-    id: 'tools',
-    title: 'Ferramentas',
-    description: 'Versionamento e colaboração.',
+    id: 'tools' as const,
     items: ['Git', 'GitHub'],
   },
 ]
 
 // Projetos no ar. O primeiro é o destaque da seção.
 // As imagens são capturas da página inicial de cada site.
+// Descrições e etiquetas ficam em i18n/strings.ts.
 export const projects = [
   {
-    id: 'sintonia',
+    id: 'sintonia' as const,
     name: 'Sintonia',
     url: 'https://sintoniamusicapp.netlify.app/',
     image: sintoniaImg,
-    description:
-      'Player de desktop para o catálogo do YouTube Music: busca, álbuns, letras, fila e as playlists da sua conta, com a música tocando mesmo depois de fechar a janela.',
-    tags: ['App desktop', 'Windows'],
   },
   {
-    id: 'brasilis',
+    id: 'brasilis' as const,
     name: 'Brasilis.gg',
     url: 'https://brasilisgg.netlify.app/',
     image: brasilisImg,
-    description:
-      'Tier list, builds, ordem de habilidades e matchups das 20 Lendas do BRASILIS, o MOBA do folclore brasileiro.',
-    tags: ['Site'],
   },
   {
-    id: 'estimatelab',
+    id: 'estimatelab' as const,
     name: 'Estimate Lab',
     url: 'https://estimatelab.netlify.app/',
     image: estimateImg,
-    description:
-      'Planning Poker em tempo real para times ágeis: crie uma sala, convide o time e votem juntos, sem cadastro.',
-    tags: ['App web', 'Tempo real'],
   },
 ]

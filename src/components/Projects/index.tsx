@@ -1,12 +1,14 @@
 import { ArrowUpRight } from 'phosphor-react'
 import { projects } from '../../data'
 import { useReveal } from '../../hooks/useReveal'
+import { useLanguage } from '../../contexts/Language'
 import './styles.css'
 
 // "sintoniamusicapp.netlify.app": mostra para onde o link leva
 const host = (url: string) => new URL(url).host
 
 export function Projects() {
+  const { t } = useLanguage()
   useReveal()
 
   const [featured, ...others] = projects
@@ -15,8 +17,8 @@ export function Projects() {
     <section className="section" id="projetos">
       <div className="container">
         <div className="section-title reveal">
-          <h2>Projetos pessoais</h2>
-          <p>Projetos que desenvolvi e estão no ar.</p>
+          <h2>{t.projects.title}</h2>
+          <p>{t.projects.subtitle}</p>
         </div>
 
         <ul className="projects-list">
@@ -25,23 +27,23 @@ export function Projects() {
             <div className="project-shot">
               <img
                 src={featured.image}
-                alt={`Página inicial do ${featured.name}`}
+                alt={t.projects.imageAlt(featured.name)}
                 width={960}
                 height={540}
                 loading="lazy"
               />
             </div>
             <div className="project-body">
-              <span className="project-kicker">Projeto em destaque</span>
+              <span className="project-kicker">{t.projects.featured}</span>
               <h3>
                 {/* O link do título cobre o card inteiro (ver .project-title::after) */}
                 <a href={featured.url} target="_blank" rel="noreferrer" className="project-title">
                   {featured.name}
                 </a>
               </h3>
-              <p className="project-desc">{featured.description}</p>
+              <p className="project-desc">{t.projects.items[featured.id].description}</p>
               <div className="project-tags">
-                {featured.tags.map(tag => (
+                {t.projects.items[featured.id].tags.map(tag => (
                   <span key={tag} className="pill">
                     {tag}
                   </span>
@@ -49,7 +51,7 @@ export function Projects() {
               </div>
               {/* Fica acima do link do card; a seta indica que abre outro site */}
               <a href={featured.url} target="_blank" rel="noreferrer" className="btn project-cta">
-                Abrir o {featured.name} <ArrowUpRight size={16} weight="bold" aria-hidden="true" />
+                {t.projects.open(featured.name)} <ArrowUpRight size={16} weight="bold" aria-hidden="true" />
               </a>
             </div>
           </li>
@@ -59,7 +61,7 @@ export function Projects() {
               <div className="project-shot">
                 <img
                   src={project.image}
-                  alt={`Página inicial do ${project.name}`}
+                  alt={t.projects.imageAlt(project.name)}
                   width={960}
                   height={540}
                   loading="lazy"
@@ -71,10 +73,10 @@ export function Projects() {
                     {project.name}
                   </a>
                 </h3>
-                <p className="project-desc">{project.description}</p>
+                <p className="project-desc">{t.projects.items[project.id].description}</p>
                 <div className="project-footer">
                   <div className="project-tags">
-                    {project.tags.map(tag => (
+                    {t.projects.items[project.id].tags.map(tag => (
                       <span key={tag} className="pill">
                         {tag}
                       </span>

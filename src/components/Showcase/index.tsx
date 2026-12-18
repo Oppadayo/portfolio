@@ -1,6 +1,8 @@
 import { GithubLogo, TwitterLogo, YoutubeLogo } from 'phosphor-react'
 import { profile, socials } from '../../data'
 
+import { useLanguage } from '../../contexts/Language'
+import { rich } from '../../i18n/rich'
 import './styles.css'
 
 const socialIcons: Record<string, JSX.Element> = {
@@ -10,6 +12,8 @@ const socialIcons: Record<string, JSX.Element> = {
 }
 
 export function ShowCase() {
+  const { t } = useLanguage()
+
   return (
     <section className="hero" id="home">
       <div className="hero-inner">
@@ -17,48 +21,43 @@ export function ShowCase() {
           <div className="hero-photo">
             <img
               src={profile.photo}
-              alt={`${profile.firstName} ${profile.lastName}, sorrindo, de óculos e camiseta azul`}
+              alt={t.hero.photoAlt}
               width={872}
               height={999}
               // React 18 ainda não tipa fetchPriority; o atributo vai direto para o DOM
               {...{ fetchpriority: 'high' }}
             />
           </div>
-          <p className="hero-hello">Oi! Eu sou a</p>
+          <p className="hero-hello">{t.hero.hello}</p>
           <h1 className="hero-name">
             {profile.firstName} {profile.lastName} :)
           </h1>
-          <p className="hero-role">{profile.role}</p>
+          <p className="hero-role">{t.hero.role}</p>
         </div>
 
         <div className="hero-text">
-          <p>
-            Desenvolvo aplicações <strong className="accent">web</strong> e{' '}
-            <strong className="accent">mobile</strong>. Tenho pós-graduação em{' '}
-            <strong className="accent">desenvolvimento full stack</strong> e conhecimento em{' '}
-            <strong className="accent">UX/UI</strong> e <strong className="accent">IA</strong>.
-          </p>
+          <p>{rich(t.hero.intro, 'strong')}</p>
 
-          <p>No dia a dia, trabalho principalmente com React e TypeScript.</p>
+          <p>{t.hero.daily}</p>
 
           <div className="hero-cta">
             <a href="#contato" className="btn">
-              Falar comigo
+              {t.hero.ctaContact}
             </a>
             <a href="#projetos" className="btn ghost">
-              Ver projetos
+              {t.hero.ctaProjects}
             </a>
           </div>
 
           <p className="hero-socials">
-            Também estou no{' '}
+            {t.hero.socialsLead}{' '}
             {socials.map((social, index) => (
               <span key={social.id}>
                 <a href={social.href} target="_blank" rel="noreferrer" className="link social-inline">
                   {socialIcons[social.id]}
                   {social.label}
                 </a>
-                {index < socials.length - 2 ? ', ' : index === socials.length - 2 ? ' e ' : '.'}
+                {index < socials.length - 2 ? ', ' : index === socials.length - 2 ? t.hero.and : '.'}
               </span>
             ))}
           </p>

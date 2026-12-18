@@ -1,7 +1,10 @@
 import { socials } from '../../data'
+import { useLanguage } from '../../contexts/Language'
 import './styles.css'
 
 export function Footer() {
+  const { t } = useLanguage()
+
   return (
     <footer className="footer">
       <div className="container">
@@ -14,8 +17,8 @@ export function Footer() {
             </li>
           ))}
         </ul>
-        <p>Feito por Paula Correa com React e Vite.</p>
-        <p>© {new Date().getFullYear()} Todos os direitos reservados.</p>
+        <p>{t.footer.madeBy}</p>
+        <p>© {new Date().getFullYear()} {t.footer.rights}</p>
       </div>
     </footer>
   )
