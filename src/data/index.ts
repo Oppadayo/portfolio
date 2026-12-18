@@ -1,4 +1,7 @@
 import photo from '../assets/images/paula.jpg'
+import sintoniaImg from '../assets/images/projects/sintonia.jpg'
+import brasilisImg from '../assets/images/projects/brasilis.jpg'
+import estimateImg from '../assets/images/projects/estimatelab.jpg'
 
 export const profile = {
   firstName: 'Paula',
@@ -53,5 +56,37 @@ export const areas = [
     title: 'Ferramentas',
     description: 'Versionamento e colaboração.',
     items: ['Git', 'GitHub'],
+  },
+]
+
+// Projetos no ar. O primeiro é o destaque da seção.
+// As imagens são capturas da página inicial de cada site.
+export const projects = [
+  {
+    id: 'sintonia',
+    name: 'Sintonia',
+    url: 'https://sintoniamusicapp.netlify.app/',
+    image: sintoniaImg,
+    description:
+      'Player de desktop para o catálogo do YouTube Music: busca, álbuns, letras, fila e as playlists da sua conta, com a música tocando mesmo depois de fechar a janela.',
+    tags: ['App desktop', 'Windows'],
+  },
+  {
+    id: 'brasilis',
+    name: 'Brasilis.gg',
+    url: 'https://brasilisgg.netlify.app/',
+    image: brasilisImg,
+    description:
+      'Tier list, builds, ordem de habilidades e matchups das 20 Lendas do BRASILIS, o MOBA do folclore brasileiro.',
+    tags: ['Site'],
+  },
+  {
+    id: 'estimatelab',
+    name: 'Estimate Lab',
+    url: 'https://estimatelab.netlify.app/',
+    image: estimateImg,
+    description:
+      'Planning Poker em tempo real para times ágeis: crie uma sala, convide o time e votem juntos, sem cadastro.',
+    tags: ['App web', 'Tempo real'],
   },
 ]
